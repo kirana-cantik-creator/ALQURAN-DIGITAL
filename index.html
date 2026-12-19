@@ -1,90 +1,350 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kirana Pintar Memasak</title>
-<meta name="author" content="KIRANA CANTIK"><meta name="copyright" content="© 2026 KIRANA CANTIK. Seluruh hak dilindungi.">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d81b7e">
-<meta name="claude:search" content="Aplikasi edukasi memasak Indonesia berbahasa Indonesia: resep dengan kalkulator porsi, panduan rempah, kuliner daerah, kuis pengetahuan, catatan dapur, daftar belanja, timer, dan pencarian kuliner lewat Google Maps. Tampilan serba pink dengan maskot gadis berhijab bertopi koki.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Qur'an Digital</title>
 <style>
-:root{--bg:#fff5f9;--card:#fff;--tx:#3a1f33;--mu:#7d6477;--pk:#d81b7e;--pu:#7b2ff7;--gd:#f5b700;--bd:#f6d3e5;--sh:0 4px 14px rgba(216,27,126,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1021;--card:#2a1833;--tx:#fbeaf5;--mu:#c9aec2;--pk:#ff6fb5;--bd:#473053;--sh:none;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1b1021;--card:#2a1833;--tx:#fbeaf5;--mu:#c9aec2;--pk:#ff6fb5;--bd:#473053;--sh:none;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Nunito","Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
-main{padding:14px 14px 96px;max-width:860px;margin:0 auto;animation:fi .3s}
-@keyframes fi{from{opacity:0}to{opacity:1}}
-h1{font-size:1.25rem;margin:0}h2{margin:.4rem 0}h3{margin:1.1rem 0 .4rem}
-small,.mu{color:var(--mu)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--gd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav button{flex:1;background:none;border:0;color:var(--mu);font:inherit;font-size:.62rem;padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
-nav button span{font-size:1.3rem}
-nav button.on{color:var(--pk);font-weight:800}
-@media(min-width:900px){nav{top:0;right:auto;width:190px;flex-direction:column;border-top:0;border-right:2px solid var(--gd);padding-top:24px;justify-content:flex-start}nav button{flex:none;flex-direction:row;font-size:1rem;gap:10px;padding:12px 20px}main{margin:0 0 0 190px;padding:24px 40px;max-width:1000px}}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:13px;box-shadow:var(--sh);margin:8px 0}
-.btn{background:linear-gradient(135deg,var(--pk),var(--pu));color:#fff;border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;display:inline-block;cursor:pointer;margin:3px 2px}
-.btn.o{background:none;color:var(--pk);border:1.5px solid var(--pk)}
-.inp{width:100%;padding:11px 13px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:6px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.grid.sm{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-.grid .card{margin:0}
-.hero{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#ffd3ea,#e6d4ff);border-radius:24px;padding:12px;margin-bottom:10px;color:#3a1f33}
-.hero small{color:#6b4a62}
-.hero img{width:78px;height:78px;border-radius:20px;border:2px solid var(--gd)}
-.rc{cursor:pointer;text-align:center}.rc b{display:block}
-.em{font-size:2.4rem}.big{font-size:3rem;text-align:center}
-.tile{text-align:center;cursor:pointer;font-weight:700;font-size:.85rem}.tile span{display:block;font-size:1.8rem}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.tabs button{border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 14px;font:inherit;cursor:pointer}
-.tabs button.on{background:var(--pk);color:#fff;border-color:var(--pk)}
-.info{display:flex;flex-wrap:wrap;gap:8px}.info span{background:var(--bg);border-radius:99px;padding:3px 10px;font-size:.85rem}
-.por{display:flex;align-items:center;gap:14px}
-li{margin:4px 0}
-.acts{display:flex;flex-wrap:wrap;margin-top:10px}
-.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:12px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
-.opt.ok{background:#2ecc71;color:#fff;border-color:#2ecc71}.opt.no{background:#e5484d;color:#fff;border-color:#e5484d}
-.qh{display:flex;justify-content:space-between;font-weight:700}
-.chip{display:inline-block;margin:3px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--pk);color:var(--pk);text-decoration:none;font-size:.9rem}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.si{display:flex;justify-content:space-between;align-items:center;gap:8px}.si.dn label{text-decoration:line-through;opacity:.6}
-.x{background:none;border:0;font-size:1.1rem;cursor:pointer}
-.empty{text-align:center;color:var(--mu)}
-.note{border-style:dashed;font-size:.88rem;color:var(--mu)}
-.sr{cursor:pointer}
-.toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--pu);color:#fff;padding:10px 18px;border-radius:99px;z-index:20;font-weight:700;max-width:90%}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}
-.modal .card{max-width:340px}
-.mq{overflow:hidden;white-space:nowrap;font-weight:700;color:var(--pk)}.mq span{display:inline-block;padding-left:100%;animation:mq 16s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
-.ph{width:100%;max-height:260px;object-fit:cover;border-radius:16px}.rc .ph{height:90px}.chip a{color:inherit;text-decoration:none}.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:8px}.hb{position:relative;height:34px;border-radius:99px;background:var(--bd);overflow:hidden;margin:14px 0}.hz{position:absolute;top:0;bottom:0;width:20%;background:#2ecc71;opacity:.85}.hm{position:absolute;top:0;bottom:0;width:7px;background:var(--pk);border-radius:4px}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0}.cd{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:4px 0;cursor:pointer;min-height:46px}.cd.on{border-color:var(--pk);background:var(--bg)}.kd{position:fixed;inset:0;background:var(--bg);color:var(--tx);z-index:40;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));overflow:auto}.kdt{font-size:1.5rem;line-height:1.6}.kdb{margin:14px 0;font-size:1.15rem}@media print{.kd{display:none}}
-@media print{nav,.acts,.tabs,input,select,textarea,.btn,.toast,.yt,.chip,#mqbox{display:none!important}main{margin:0!important;padding:0!important;max-width:none!important;animation:none}.card{box-shadow:none;border:1px solid #999;break-inside:avoid}body{background:#fff;color:#000}}
-@media(prefers-reduced-motion:reduce){main{animation:none}.mq{white-space:normal}.mq span{animation:none;padding-left:0}}
+  :root {
+    --bg: #0f172a; --bg2: #1e293b; --bg3: #334155;
+    --text: #e2e8f0; --text2: #94a3b8; --accent: #38bdf8;
+    --accent2: #0ea5e9; --border: #334155; --danger: #f87171;
+    --success: #16a34a; --warn: #f59e0b;
+  }
+  body.light {
+    --bg: #f8fafc; --bg2: #ffffff; --bg3: #e2e8f0;
+    --text: #0f172a; --text2: #64748b; --accent: #0284c7;
+    --accent2: #0ea5e9; --border: #cbd5e1; --danger: #dc2626;
+    --success: #16a34a; --warn: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); transition: background .3s, color .3s; }
+  header { background: var(--bg2); padding: 14px 16px; text-align: center; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); }
+  .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 800px; margin: 0 auto; }
+  header h1 { font-size: 17px; color: var(--accent); }
+  .icon-btn { background: var(--bg3); color: var(--text); border: none; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+  .icon-btn:hover { background: var(--accent2); color: #fff; }
+  #search { margin-top: 10px; width: 100%; max-width: 400px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .container { max-width: 800px; margin: 0 auto; padding: 16px; }
+  .surah-list { display: grid; gap: 8px; }
+  .surah-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg2); border-radius: 10px; cursor: pointer; transition: background .2s; border: 1px solid var(--border); }
+  .surah-item:hover { background: var(--bg3); }
+  .surah-item .left { display: flex; gap: 12px; align-items: center; }
+  .surah-num { width: 32px; height: 32px; border-radius: 50%; background: var(--accent2); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; }
+  .surah-name { font-weight: 600; }
+  .surah-sub { font-size: 12px; color: var(--text2); }
+  .surah-arab { font-size: 18px; color: var(--accent); }
+  .back-btn { background: var(--bg3); color: var(--text); border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-bottom: 16px; }
+  .back-btn:hover { background: var(--accent2); color: #fff; }
+  .surah-header { text-align: center; margin-bottom: 24px; }
+  .surah-header h2 { color: var(--accent); font-size: 22px; }
+  .surah-header .arab { font-size: 28px; margin-top: 8px; }
+  .ayah { background: var(--bg2); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .ayah.active { border: 2px solid var(--accent); }
+  .ayah-arab { font-size: 24px; text-align: right; line-height: 2; direction: rtl; font-family: 'Amiri', 'Scheherazade New', serif; }
+  .ayah-num { display: inline-block; background: var(--accent2); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-bottom: 8px; font-weight: bold; }
+  .ayah-tr { font-size: 14px; color: var(--text2); margin-top: 12px; line-height: 1.6; }
+  .ayah-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .mini-btn { background: var(--bg3); color: var(--text); border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .mini-btn:hover { background: var(--accent2); color: #fff; }
+  .mini-btn.playing { background: var(--warn); color: #fff; }
+  #loading { text-align: center; padding: 40px; color: var(--text2); }
+  #error { text-align: center; padding: 40px; color: var(--danger); }
+  .hidden { display: none; }
+  .badge { display: inline-block; background: var(--success); color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-left: 6px; }
+  .resume-bar { background: var(--bg2); border: 1px solid var(--accent2); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .resume-bar button { background: var(--accent2); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .tafsir-box { margin-top: 10px; padding: 12px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); font-size: 13px; }
+  .word-chip { display: inline-block; background: var(--bg3); padding: 4px 8px; border-radius: 6px; margin: 3px; font-size: 13px; cursor: default; }
+  .word-chip b { color: var(--accent); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--success); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; z-index: 100; animation: fadeout 2s forwards; }
+  @keyframes fadeout { 0%,70% { opacity: 1; } 100% { opacity: 0; } }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent2); width: 0%; z-index: 100; transition: width .2s; }
 </style>
 </head>
 <body>
-<main id="main"></main>
-<nav id="nav"></nav>
-<script>
-const $=s=>document.querySelector(s);
-const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=x=>String(+(+x).toFixed(2));
-const rp=n=>'Rp'+(+n||0).toLocaleString('id-ID');
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const KEYS={user:'Kirana',theme:'auto',font:'m',favs:[],pts:0,hist:[],notes:[],shop:[],plan:{},streak:{n:0,d:''},photos:{},links:{},mylinks:[],marquee:'',kal:[],rem:[],cal:{},wk:{k:0,cook:0,quiz:0,note:0},myrec:[],rn:{},rate:{},recent:[],ev:[],stk:[]};
-const st={};let storeOk=true;
-for(const k in KEYS){let v=KEYS[k];try{const x=localStorage.getItem('kpm_'+k);if(x!==null)v=JSON.parse(x)}catch(_){storeOk=false}st[k]=v}
-function save(){try{for(const k in KEYS)localStorage.setItem('kpm_'+k,JSON.stringify(st[k]))}catch(_){storeOk=false;toast('Gagal menyimpan. Penyimpanan perangkat tidak tersedia.')}}
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2300)}
-function ask(m,fn){const o=document.createElement('div');o.className='modal';o.innerHTML='<div class="card"><p>'+e(m)+'</p><button class="btn o" id="mn">Batal</button> <button class="btn" id="my">Ya, lanjutkan</button></div>';document.body.appendChild(o);o.querySelector('#mn').onclick=()=>o.remove();o.querySelector('#my').onclick=()=>{o.remove();fn()}}
-function applyPrefs(){const r=document.documentElement;if(st.theme==='auto')r.removeAttribute('data-theme');else r.dataset.theme=st.theme;r.style.fontSize={s:'15px',m:'17px',l:'19px'}[st.font]||'17px'}
-let ac;function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?880:220;g.gain.value=.08;o.start();o.stop(ac.currentTime+(ok?.15:.3))}catch(_){}}
-async function copy(t){try{await navigator.clipboard.writeText(t);toast('Tersalin ✓')}catch(_){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Tersalin ✓')}catch(__){toast('Gagal menyalin. Salin manual dari layar.')}}}
 
-/* ===== DATA ===== */
-const I=s=>s.split(';').map(x=>{const[a,b,c]=x.split('|');return{n:a,q:+b,u:c}});
-const REC=[
-{id:1,e:'🍛',n:'Nasi Goreng Kampung',reg:'Jawa',cat:'Sarapan',t:'15 menit',lv:'Mudah',p:2,cost:'±Rp15.000',d:'Nasi goreng sederhana dengan bumbu terasi dan cabai yang harum.',ing:I('nasi putih dingin|400|g;bawang merah|4|siung;bawang putih|2|siung;cabai rawit|5|buah;terasi bakar|0.5|sdt;kecap manis|2|sdm;telur|2|butir;minyak goreng|3|sdm;garam|0.5|sdt'),st:['Haluskan bawang merah, bawang putih, cabai, terasi, dan garam.','Panaskan minyak, tumis bumbu halus sampai harum.','Masukkan telur, orak-arik sampai matang.','Masukkan nasi dan kecap, aduk rata dengan api besar 3–4 menit.','Cicipi, koreksi rasa, lalu angkat.'],tip:'Gunakan nasi semalam agar tidak lembek. Sajikan dengan telur ceplok, kerupuk, dan irisan mentimun.',sto:'Sebaiknya dihabiskan hari itu juga.',al:'Telur'},
+<div class="progress" id="progress"></div>
+
+<header>
+  <div class="header-top">
+    <h1>📖 Al-Qur'an Digital <span id="mode-badge"></span></h1>
+    <button class="icon-btn" onclick="toggleTheme()" title="Mode malam/terang">🌓</button>
+  </div>
+  <input id="search" type="text" placeholder="Cari surah..." />
+</header>
+
+<div class="container">
+  <div id="loading">Memuat data...</div>
+  <div id="error" class="hidden"></div>
+  <div id="resume-bar" class="resume-bar hidden"></div>
+  <div id="surah-list" class="surah-list hidden"></div>
+  <div id="surah-view" class="hidden"></div>
+</div>
+
+<script>
+const CDN = 'https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist';
+const AUDIO_BASE = 'https://everyayah.com/data/Alafasy_128kbps/';
+const STORAGE_KEY = 'quran_full_id_v1';
+const BOOKMARK_KEY = 'quran_bookmark_v1';
+const THEME_KEY = 'quran_theme_v1';
+const TAFSIR_API = 'https://api.quran.com/api/v4';
+
+const state = { surahs: [], all: {}, current: null, playingAyat: null, audioEl: null, currentBtn: null };
+
+function pad3(n) { return String(n).padStart(3, '0'); }
+function $(id) { return document.getElementById(id); }
+
+function getStored() {
+  try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : null; } catch { return null; }
+}
+function setStored(d) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch (e) { console.warn('Storage penuh:', e); }
+}
+function getBookmark() {
+  try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY)); } catch { return null; }
+}
+function setBookmark(b) {
+  try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(b)); } catch {}
+}
+
+function applyTheme() {
+  const t = localStorage.getItem(THEME_KEY) || 'dark';
+  document.body.classList.toggle('light', t === 'light');
+}
+function toggleTheme() {
+  const cur = localStorage.getItem(THEME_KEY) || 'dark';
+  localStorage.setItem(THEME_KEY, cur === 'dark' ? 'light' : 'dark');
+  applyTheme();
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2100);
+}
+
+async function fetchAllSurahs() {
+  const idxRes = await fetch(`${CDN}/chapters/id/index.json`);
+  if (!idxRes.ok) throw new Error('Gagal memuat daftar surah');
+  const list = await idxRes.json();
+  const all = {};
+  let done = 0;
+  for (const s of list) {
+    const r = await fetch(`${CDN}/chapters/id/${s.number}.json`);
+    if (!r.ok) throw new Error(`Gagal memuat surah ${s.number}`);
+    all[s.number] = await r.json();
+    done++;
+    $('progress').style.width = `${(done / list.length) * 100}%`;
+  }
+  setTimeout(() => $('progress').style.width = '0%', 500);
+  return { list, all };
+}
+
+async function init() {
+  applyTheme();
+  const stored = getStored();
+  if (stored) {
+    state.surahs = stored.list;
+    state.all = stored.all;
+    $('mode-badge').innerHTML = '<span class="badge">OFFLINE</span>';
+    renderResumeBar();
+    renderSurahList();
+    $('loading').classList.add('hidden');
+    $('surah-list').classList.remove('hidden');
+    return;
+  }
+  try {
+    $('loading').textContent = 'Mengunduh semua surah (sekali saja)...';
+    const { list, all } = await fetchAllSurahs();
+    state.surahs = list;
+    state.all = all;
+    setStored({ list, all });
+    $('mode-badge').innerHTML = '<span class="badge">SIAP OFFLINE</span>';
+    renderResumeBar();
+    renderSurahList();
+    $('loading').classList.add('hidden');
+    $('surah-list').classList.remove('hidden');
+  } catch (e) {
+    $('loading').classList.add('hidden');
+    const err = $('error');
+    err.classList.remove('hidden');
+    err.innerHTML = `⚠️ ${e.message}<br><small>Butuh internet sekali untuk unduh data.</small>`;
+  }
+}
+
+function renderResumeBar() {
+  const bm = getBookmark();
+  const bar = $('resume-bar');
+  if (!bm) { bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  bar.innerHTML = `
+    <div>
+      <div style="font-size:12px;color:var(--text2)">Terakhir dibaca</div>
+      <div style="font-weight:600">${bm.surahName} · Ayat ${bm.ayah}</div>
+    </div>
+    <button onclick="resumeReading()">Lanjutkan →</button>
+  `;
+}
+
+function resumeReading() {
+  const bm = getBookmark();
+  if (!bm) return;
+  showSurah(bm.surah, bm.ayah);
+}
+
+function renderSurahList(filter = '') {
+  const list = $('surah-list');
+  const q = filter.toLowerCase();
+  const filtered = state.surahs.filter(s =>
+    s.name_latin.toLowerCase().includes(q) || String(s.number).includes(q) ||
+    s.translation.toLowerCase().includes(q)
+  );
+  list.innerHTML = filtered.map(s => `
+    <div class="surah-item" data-num="${s.number}">
+      <div class="left">
+        <div class="surah-num">${s.number}</div>
+        <div>
+          <div class="surah-name">${s.name_latin}</div>
+          <div class="surah-sub">${s.translation} · ${s.number_of_ayah} ayat</div>
+        </div>
+      </div>
+      <div class="surah-arab">${s.name}</div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.surah-item').forEach(el => {
+    el.addEventListener('click', () => showSurah(Number(el.dataset.num)));
+  });
+}
+
+function showSurah(num, focusAyah = null) {
+  stopAudio();
+  $('surah-list').classList.add('hidden');
+  $('resume-bar').classList.add('hidden');
+  $('surah-view').classList.remove('hidden');
+  const s = state.all[num];
+  if (!s) {
+    $('surah-view').innerHTML = '<div id="error">Surah tidak ditemukan</div>';
+    return;
+  }
+  state.current = s;
+  const view = $('surah-view');
+  view.innerHTML = `
+    <button class="back-btn" onclick="showList()">← Kembali</button>
+    <div class="surah-header">
+      <h2>${s.number}. ${s.name_latin}</h2>
+      <div class="arab">${s.name}</div>
+      <div class="surah-sub" style="margin-top:6px">${s.translation} · ${s.number_of_ayah} ayat</div>
+    </div>
+    ${s.verses.map(v => `
+      <div class="ayah" id="ayah-${v.number}" data-surah="${s.number}" data-ayah="${v.number}">
+        <div class="ayah-num">${v.number}</div>
+        <div class="ayah-arab">${v.text}</div>
+        <div class="ayah-tr">${v.translation}</div>
+        <div class="ayah-actions">
+          <button class="mini-btn play-btn" data-surah="${s.number}" data-ayah="${v.number}">▶ Audio</button>
+          <button class="mini-btn copy-btn" data-surah="${s.number}" data-ayah="${v.number}">📋 Salin</button>
+          <button class="mini-btn tafsir-btn" data-surah="${s.number}" data-ayah="${v.number}">📖 Tafsir per Kata</button>
+        </div>
+        <div class="tafsir-box hidden" id="tafsir-${v.number}"></div>
+      </div>
+    `).join('')}
+  `;
+  view.querySelectorAll('.play-btn').forEach(btn => {
+    btn.addEventListener('click', () => playAudio(Number(btn.dataset.surah), Number(btn.dataset.ayah), btn));
+  });
+  view.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => copyAyah(Number(btn.dataset.surah), Number(btn.dataset.ayah)));
+  });
+  view.querySelectorAll('.tafsir-btn').forEach(btn => {
+    btn.addEventListener('click', () => toggleTafsir(Number(btn.dataset.surah), Number(btn.dataset.ayah)));
+  });
+
+  if (focusAyah) {
+    const el = $(`ayah-${focusAyah}`);
+    if (el) {
+      el.classList.add('active');
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+    }
+  }
+  setBookmark({ surah: s.number, surahName: s.name_latin, ayah: focusAyah || 1 });
+  window.scrollTo(0, 0);
+}
+
+function playAudio(surah, ayah, btn) {
+  const url = `${AUDIO_BASE}${pad3(surah)}${pad3(ayah)}.mp3`;
+  const key = `${surah}:${ayah}`;
+  if (state.playingAyat === key) { stopAudio(); return; }
+  stopAudio();
+  const audio = new Audio(url);
+  state.audioEl = audio;
+  state.currentBtn = btn;
+  btn.classList.add('playing');
+  btn.textContent = '⏸ Stop';
+  state.playingAyat = key;
+  audio.play().catch(() => {
+    showToast('Gagal memutar audio. Butuh internet.');
+    stopAudio();
+  });
+  audio.onended = () => stopAudio();
+  setBookmark({ surah, surahName: state.all[surah].name_latin, ayah });
+}
+
+function stopAudio() {
+  if (state.audioEl) { state.audioEl.pause(); state.audioEl = null; }
+  if (state.currentBtn) {
+    state.currentBtn.classList.remove('playing');
+    state.currentBtn.textContent = '▶ Audio';
+  }
+  state.playingAyat = null;
+  state.currentBtn = null;
+}
+
+function copyAyah(surah, ayah) {
+  const s = state.all[surah];
+  const v = s.verses.find(x => x.number === ayah);
+  const text = `${v.text}\n\n"${v.translation}"\n\n(QS. ${s.name_latin}: ${ayah})`;
+  navigator.clipboard.writeText(text).then(() => showToast('Ayat disalin')).catch(() => showToast('Gagal menyalin'));
+}
+
+async function toggleTafsir(surah, ayah) {
+  const box = $(`tafsir-${ayah}`);
+  if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = 'Memuat tafsir per kata...';
+  try {
+    // Quran.com API pakai nomor ayat global (1-6236)
+    const res = await fetch(`${TAFSIR_API}/verses/by_key/${surah}:${ayah}?words=true&word_fields=text_uthmani,translation&language=id`);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    const words = data.verse?.words || [];
+    if (!words.length) throw new Error('Tidak ada data');
+    box.innerHTML = words.map(w => `
+      <span class="word-chip">
+        <b>${w.text_uthmani || w.text}</b> — ${w.translation?.text || ''}
+      </span>
+    `).join('');
+  } catch (e) {
+    box.innerHTML = `⚠️ Gagal memuat tafsir per kata. Butuh internet.<br><small>${e.message}</small>`;
+  }
+}
+
+function showList() {
+  stopAudio();
+  $('surah-view').classList.add('hidden');
+  $('surah-list').classList.remove('hidden');
+  renderResumeBar();
+  window.scrollTo(0, 0);
+}
+
+$('search').addEventListener('input', e => renderSurahList(e.target.value));
+
+init();
+</script>
+</body>
+</html>Haluskan bawang merah, bawang putih, cabai, terasi, dan garam.','Panaskan minyak, tumis bumbu halus sampai harum.','Masukkan telur, orak-arik sampai matang.','Masukkan nasi dan kecap, aduk rata dengan api besar 3–4 menit.','Cicipi, koreksi rasa, lalu angkat.'],tip:'Gunakan nasi semalam agar tidak lembek. Sajikan dengan telur ceplok, kerupuk, dan irisan mentimun.',sto:'Sebaiknya dihabiskan hari itu juga.',al:'Telur'},
 {id:2,e:'🥩',n:'Rendang Sapi',reg:'Minangkabau, Sumatera Barat',cat:'Olahan daging',t:'±3 jam',lv:'Sulit',p:6,cost:'±Rp120.000',d:'Daging sapi dimasak perlahan dengan santan dan rempah sampai kering dan berminyak.',ing:I('daging sapi|500|g;santan kental|800|ml;bawang merah|8|siung;bawang putih|4|siung;cabai merah keriting|10|buah;jahe|3|cm;lengkuas|3|cm;kunyit|2|cm;serai digeprek|2|batang;daun jeruk|4|lembar;asam kandis|2|keping;kelapa sangrai parut|3|sdm;garam|2|sdt'),st:['Haluskan bawang merah, bawang putih, cabai, jahe, lengkuas, dan kunyit.','Masukkan daging, bumbu halus, santan, serai, daun jeruk, dan asam kandis ke wajan.','Masak dengan api sedang sambil diaduk berkala hingga santan menyusut dan berminyak.','Masukkan kelapa sangrai, kecilkan api, masak sampai bumbu meresap dan kering kecokelatan.','Tambahkan garam, cicipi, lalu angkat.'],tip:'Aduk berkala di akhir agar tidak gosong. Sajikan dengan nasi hangat dan sayur daun singkong.',sto:'Kulkas beberapa hari; bisa dibekukan, panaskan ulang sampai mendidih.',al:'Tidak ada alergen utama (cek bahan kemasan)'},
 {id:3,e:'🍜',n:'Soto Ayam Lamongan',reg:'Lamongan, Jawa Timur',cat:'Berkuah',t:'60 menit',lv:'Sedang',p:4,cost:'±Rp45.000',d:'Soto kuning bening dengan ayam suwir, soun, dan telur rebus.',ing:I('ayam|600|g;air|1.5|liter;bawang merah|6|siung;bawang putih|4|siung;kunyit|3|cm;jahe|2|cm;kemiri|3|butir;serai|2|batang;daun jeruk|3|lembar;daun salam|2|lembar;garam|2|sdt;merica bubuk|0.5|sdt;minyak goreng|2|sdm;soun|100|g;telur rebus|4|butir'),st:['Rebus ayam dengan air sampai empuk, angkat, suwir dagingnya. Sisakan kaldu.','Haluskan bawang merah, bawang putih, kunyit, jahe, kemiri.','Tumis bumbu halus bersama serai, daun jeruk, dan daun salam sampai harum.','Masukkan tumisan ke kaldu, tambahkan garam dan merica, didihkan 15 menit.','Sajikan soun, ayam suwir, dan telur dalam mangkuk, siram kuah panas.'],tip:'Sajikan dengan sambal, jeruk nipis, dan bawang goreng.',sto:'Kuah dan isian disimpan terpisah di kulkas.',al:'Telur, kemiri (kacang pohon)'},
 {id:4,e:'🌶️',n:'Sambal Terasi',reg:'Nusantara',cat:'Sambal',t:'15 menit',lv:'Mudah',p:4,cost:'±Rp8.000',d:'Sambal ulek pedas dengan aroma terasi bakar.',ing:I('cabai merah|8|buah;cabai rawit|10|buah;bawang merah|3|siung;tomat|1|buah;terasi bakar|1|sdt;garam|0.5|sdt;gula|1|sdt;air jeruk limau|1|sdm;minyak goreng|2|sdm'),st:['Goreng cabai, bawang merah, dan tomat sebentar sampai layu.','Ulek kasar bersama terasi, garam, dan gula.','Panaskan minyak, tumis sambal sebentar sampai matang.','Tambahkan air jeruk limau, aduk, angkat.'],tip:'Kurangi cabai rawit bila ingin lebih ringan. Cocok untuk lalapan, ayam, dan ikan goreng.',sto:'Kulkas dalam wadah tertutup, habiskan dalam beberapa hari.',al:'Terasi (udang/krustasea)'},
