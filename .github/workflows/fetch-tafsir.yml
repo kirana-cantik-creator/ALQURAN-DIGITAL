@@ -1,0 +1,49 @@
+name: Ambil data tafsir
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unduh tafsir Kemenag per surah
+        run: |
+          set -uo pipefail
+          mkdir -p data/tafsir
+          for n in $(seq 1 114); do
+            out="data/tafsir/$n.json"
+            [ -s "$out" ] && continue
+            for try in 1 2 3 4 5; do
+              if curl -fsS --max-time 60 "https://api.quran.gading.dev/surah/$n" -o /tmp/s.json \
+                 && jq -e '(.data.verses | length) > 0' /tmp/s.json >/dev/null \
+                 && jq -c '[.data.verses[] | {key: (.number.inSurah|tostring), value: {s: (.tafsir.id.short // ""), l: (.tafsir.id.long // "")}}] | from_entries' /tmp/s.json > "$out.tmp" \
+                 && [ "$(jq 'length' "$out.tmp")" = "$(jq '.data.verses | length' /tmp/s.json)" ] \
+                 && jq -e 'to_entries | map(select(.value.s != "")) | length > 0' "$out.tmp" >/dev/null; then
+                mv "$out.tmp" "$out"
+                echo "Surah $n berhasil"
+                break
+              fi
+              echo "Surah $n gagal (percobaan $try), menunggu 65 detik..."
+              rm -f "$out.tmp"
+              sleep 65
+            done
+            if [ ! -s "$out" ]; then echo "GAGAL pada surah $n. Jalankan ulang workflow untuk melanjutkan."; exit 1; fi
+            sleep 35
+          done
+
+      - name: Commit hasil
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tafsir
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
+          git commit -m "Tambah data tafsir [skip ci]"
+          git push
