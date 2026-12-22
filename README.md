@@ -1,6 +1,6 @@
 # Kirana Baca Al-Qur'an (PWA)
 
-Pembuat: Kirana Cantik. Versi 0.7.
+Pembuat: Kirana Cantik. Versi 0.8.
 
 ## Cara termudah (dari HP, tanpa membuka ZIP)
 1. Buat repositori GitHub publik, mis. `kirana-quran`.
@@ -25,3 +25,6 @@ Setelah dibuka sekali dengan internet, teks, terjemahan, doa, tasbih, kuis, cata
 
 ## Data
 Penanda, catatan, hafalan, dan statistik tersimpan di browser. Cadangkan lewat Profil > Cadangkan dan pulihkan.
+
+## Pengingat
+Menu Ibadah > Pengingat. Pengingat hanya berbunyi saat aplikasi sedang terbuka atau masih berjalan di latar belakang; browser HP bisa menidurkan halaman yang tidak aktif.
