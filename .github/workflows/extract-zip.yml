@@ -27,7 +27,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    if: ${{ (github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip ci]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.aksi == 'ekstrak') }}
+    if: ${{ (github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Ekstrak zip ke root')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.aksi == 'ekstrak') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -63,7 +63,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
-          git commit -m "Ekstrak zip ke root [skip ci]"
+          git commit -m "Ekstrak zip ke root"
           git push
 
       - name: Minta GitHub Pages membangun ulang
@@ -111,5 +111,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/tafsir
           if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
-          git commit -m "Tambah data tafsir [skip ci]"
+          git commit -m "Tambah data tafsir"
           git push
