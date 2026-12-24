@@ -1,0 +1,8 @@
+Font Arab offline (opsional)
+
+Unggah file font berikut ke folder fonts/ di repo supaya tulisan Arab tetap bagus tanpa internet:
+- ScheherazadeNew-Regular.woff2 atau ScheherazadeNew-Regular.ttf
+- Amiri-Regular.woff2 atau Amiri-Regular.ttf
+
+Cara mendapatkannya: buka fonts.google.com, cari "Scheherazade New" dan "Amiri", tekan "Get font" > "Download all", lalu ambil file Regular dari folder static di hasil unduhan. Keduanya berlisensi SIL Open Font License (boleh disimpan dan dipakai ulang).
+Jika file tidak ada, aplikasi otomatis memakai font dari Google Fonts atau font bawaan perangkat.

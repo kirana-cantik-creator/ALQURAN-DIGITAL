@@ -1,6 +1,6 @@
 # Kirana Baca Al-Qur'an (PWA)
 
-Pembuat: Kirana Cantik. Versi 0.8.
+Pembuat: Kirana Cantik. Versi 0.9.
 
 ## Cara termudah (dari HP, tanpa membuka ZIP)
 1. Buat repositori GitHub publik, mis. `kirana-quran`.
@@ -28,3 +28,16 @@ Penanda, catatan, hafalan, dan statistik tersimpan di browser. Cadangkan lewat P
 
 ## Pengingat
 Menu Ibadah > Pengingat. Pengingat hanya berbunyi saat aplikasi sedang terbuka atau masih berjalan di latar belakang; browser HP bisa menidurkan halaman yang tidak aktif.
+
+## Font Arab offline (opsional)
+Lihat `fonts/PETUNJUK.txt`. Unggah file font ke folder `fonts/`; tanpa itu aplikasi memakai Google Fonts atau font bawaan perangkat.
+
+## Kontrol murottal di layar kunci
+Memakai Media Session API bawaan browser: judul ayat, qari, dan tombol putar, jeda, sebelumnya, berikutnya tampil di notifikasi media HP (tergantung dukungan browser).
+
+## APK Android (opsional, Capacitor)
+Untuk pengingat dan adzan yang berbunyi saat aplikasi tertutup.
+1. Buat workflow baru di `.github/workflows/build-apk.yml` (isi dari file `build-apk.yml`).
+2. Actions > "Bangun APK Android" > Run workflow. Proses sekitar 10 sampai 15 menit.
+3. Unduh APK dari bagian Releases di halaman repo, lalu pasang di HP (izinkan sumber tidak dikenal).
+Ini APK debug untuk dibagikan langsung, belum untuk Play Store. Skrip pembangunnya ada di `tools/build-apk.sh`. Di APK, pengingat memakai nada notifikasi bawaan HP (bukan suara adzan) dan dijadwalkan 7 hari ke depan; buka aplikasi sesekali untuk memperbarui jadwal.
